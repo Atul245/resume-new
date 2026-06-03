@@ -1,182 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atul Kumar - Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f8fafc; /* slate-50 */
-        }
-        .section-title {
-            position: relative;
-            padding-bottom: 8px;
-            border-bottom: 3px solid #0747a1; /* Custom Sapphire color */
-        }
-        .card {
-            background-color: white;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        }
-        .link-style {
-            color: #0747a1;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .link-style:hover {
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atul Kumar — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-2: #5a5a5a;
+    --ink-3: #9a9a9a;
+    --surface: #ffffff;
+    --bg: #f6f5f2;
+    --accent: #1a4fd6;
+    --accent-soft: #e8eefb;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+    --radius: 12px;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideRight {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(.22,.61,.36,1), transform 0.55s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── Header ── */
+  header {
+    animation: fadeUp 0.7s cubic-bezier(.22,.61,.36,1) both;
+    margin-bottom: 52px;
+  }
+
+  .name {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .name span {
+    font-weight: 500;
+  }
+
+  .tagline {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+
+  .contacts {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .contact-pill:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .contact-pill svg {
+    width: 13px; height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ── Section ── */
+  section {
+    margin-bottom: 44px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-label span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-strong);
+    transform-origin: left;
+    animation: slideRight 0.6s cubic-bezier(.22,.61,.36,1) both;
+    animation-delay: 0.1s;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+  .card + .card {
+    margin-top: 12px;
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .skill-block h3 {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-2);
+    transition: background 0.15s, color 0.15s;
+  }
+  .card:hover .tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+
+  /* ── Experience / Project cards ── */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a.card-title:hover {
+    color: var(--accent);
+  }
+  .card-date {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--ink-3);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+    font-family: var(--mono);
+  }
+  .card-sub a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .card-sub a:hover { text-decoration: underline; }
+
+  ul.bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  ul.bullets li {
+    font-size: 14px;
+    color: var(--ink-2);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  ul.bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-3);
+    font-size: 12px;
+    top: 2px;
+  }
+  ul.bullets li strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ── Achievements / Certs ── */
+  .list-flat {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .list-flat li {
+    font-size: 14px;
+    color: var(--ink-2);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .list-flat li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 18px;
+    top: -2px;
+  }
+  .list-flat a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-soft);
+    transition: border-color 0.15s;
+  }
+  .list-flat a:hover { border-color: var(--accent); }
+
+  /* ── Education row ── */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .edu-name { font-size: 15px; font-weight: 500; }
+  .edu-deg  { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .edu-loc  { font-size: 12px; color: var(--ink-3); margin-top: 2px; font-family: var(--mono); }
+  .edu-gpa  {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+
+  /* ── Badge accent ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 520px) {
+    .container { padding: 32px 16px 60px; }
+    .card { padding: 16px 18px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-<body class="text-slate-700">
-    <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
-        <!-- Header -->
-        <header class="text-center mb-10">
-            <h1 class="text-5xl font-bold text-slate-800" style="color: #0747a1;">ATUL KUMAR</h1>
-            <div class="mt-4 flex justify-center items-center space-x-4 md:space-x-6 text-slate-600 flex-wrap">
-                <a href="tel:+918579025763" class="hover:text-blue-700 transition duration-300">
-                    <i class="fas fa-phone mr-1"></i>+91 8579025763
-                </a>
-                <a href="mailto:atulsams245@gmail.com" class="hover:text-blue-700 transition duration-300">
-                    <i class="fas fa-envelope mr-1"></i>atulsams245@gmail.com
-                </a>
-                <a href="https://www.linkedin.com/in/atulkumar8/" target="_blank" class="hover:text-blue-700 transition duration-300">
-                    <i class="fab fa-linkedin mr-1"></i>linkedin/atulkumar8
-                </a>
-                <a href="https://github.com/Atul245" target="_blank" class="hover:text-blue-700 transition duration-300">
-                    <i class="fab fa-github mr-1"></i>github/Atul245
-                </a>
-            </div>
-        </header>
+<body>
+<div class="container">
 
-        <main>
-            <!-- Technical Skills Section -->
-            <section class="mb-8">
-                <h2 class="text-2xl font-bold text-slate-800 pb-2 mb-4 section-title" style="border-color: #0747a1;">TECHNICAL SKILLS</h2>
-                <div class="space-y-6">
-                    <div class="card">
-                        <h3 class="font-bold text-lg mb-2 text-blue-700">Languages</h3>
-                        <p>C++, Python, HTML/CSS</p>
-                    </div>
-                    <div class="card">
-                        <h3 class="font-bold text-lg mb-2 text-blue-700">Database / Developer Tools</h3>
-                        <p>SQL, Docker, GitHub, Visual Studio, Jupyter Notebook, Google Colab</p>
-                    </div>
-                    <div class="card">
-                        <h3 class="font-bold text-lg mb-2 text-blue-700">Technologies / Frameworks</h3>
-                        <p>NumPy, Pandas, Low-Level Design, Object-Oriented Programming, UML, Machine Learning, NLP, Computer Vision, Data Visualization, Scikit-learn</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Projects Section -->
-            <section class="mb-8">
-                <h2 class="text-2xl font-bold text-slate-800 pb-2 mb-4 section-title" style="border-color: #0747a1;">PROJECTS</h2>
-                <div class="space-y-6">
-                    <div class="card">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                             <a href="https://github.com/Atul245/Wireless_Indoor_Localization" target="_blank" class="font-bold text-lg text-blue-700 hover:underline">Wireless Indoor Localization <i class="fab fa-github text-sm"></i></a>
-                             <p class="text-sm text-slate-500 font-medium">March 2024</p>
-                        </div>
-                        <p class="text-sm font-medium text-slate-600 mb-2">ML, GridSearchCV, Python, Scikit-learn</p>
-                        <ul class="list-disc list-inside space-y-1 text-slate-700">
-                             <li>Developed a system to predict user positions indoors using <strong>WiFi signal strengths</strong>, overcoming GPS limitations.</li>
-                             <li>Implemented and evaluated <strong>5 ML classifiers</strong>, achieving high accuracy through rigorous model comparison.</li>
-                             <li>Performed <strong>hyperparameter tuning</strong> via <strong>GridSearchCV</strong> to optimize model performance.</li>
-                             <li>Achieved <strong>98.3% accuracy</strong> with <strong>Random Forest</strong>, outperforming KNN, SVM, Decision Trees, and Gradient Boosting.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                         <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <a href="https://github.com/Atul245/Movie-recommender-system" target="_blank" class="font-bold text-lg text-blue-700 hover:underline">Movie Recommender System <i class="fab fa-github text-sm"></i></a>
-                            <p class="text-sm text-slate-500 font-medium">Jan 2024</p>
-                         </div>
-                         <p class="text-sm font-medium text-slate-600 mb-2">NLP, Python, Streamlit</p>
-                         <ul class="list-disc list-inside space-y-1 text-slate-700">
-                            <li>Acquired and preprocessed the <strong>TMDb dataset</strong> from Kaggle.</li>
-                            <li>Transformed movies into vectors using <strong>Bag of Words</strong> and implemented <strong>cosine similarity</strong> for recommendations.</li>
-                            <li>Deployed an interactive <strong>Streamlit web app</strong> on <strong>Render</strong> to provide movie recommendations and fetch posters via <strong>TMDb API</strong>.</li>
-                         </ul>
-                    </div>
-                    <div class="card">
-                         <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <a href="https://github.com/Atul245/Age-and-Gender-Prediction" target="_blank" class="font-bold text-lg text-blue-700 hover:underline">Age and Gender Prediction <i class="fab fa-github text-sm"></i></a>
-                            <p class="text-sm text-slate-500 font-medium">Nov 2022</p>
-                         </div>
-                         <p class="text-sm font-medium text-slate-600 mb-2">Python, Deep-learning</p>
-                         <ul class="list-disc list-inside space-y-1 text-slate-700">
-                            <li>Trained a <strong>VGG16 CNN</strong> on the <strong>UTK face dataset</strong>, achieving <strong>93% accuracy</strong> in <strong>gender classification</strong>.</li>
-                            <li>Implemented <strong>VGG16</strong> for <strong>age prediction</strong>, reaching <strong>72.93% validation accuracy</strong> by optimizing model parameters.</li>
-                         </ul>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Certificates Section -->
-            <section class="mb-8">
-                <h2 class="text-2xl font-bold text-slate-800 pb-2 mb-4 section-title" style="border-color: #0747a1;">CERTIFICATES</h2>
-                <div class="card">
-                    <ul class="list-disc list-inside space-y-2">
-                        <li><a href="https://coursera.org/verify/specialization/69UEAEDJ2WR4" target="_blank" class="link-style">Natural Language Processing Specialization</a> (DeepLearning.AI & Coursera)</li>
-                        <li><a href="https://coursera.org/verify/9JW5SQGJHT7Z" target="_blank" class="link-style">Algorithmic Toolbox</a> (UC San Diego & Coursera)</li>
-                        <li><a href="https://www.coursera.org/account/accomplishments/certificate/6Z4UNZWNKEVG" target="_blank" class="link-style">Supervised Machine Learning: Regression and Classification</a> (DeepLearning.AI, Stanford & Coursera)</li>
-                        <li><a href="https://www.hackerrank.com/certificates/3b7d9ce58dd5" target="_blank" class="link-style">Problem Solving (Basic) Certificate</a> (HackerRank)</li>
-                        <li><a href="https://www.coursera.org/account/accomplishments/certificate/6BML5TRBXTMJ" target="_blank" class="link-style">Getting started with Git and Github</a> (Coursera)</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Academic and Extracurricular Achievements Section -->
-            <section class="mb-8">
-                <h2 class="text-2xl font-bold text-slate-800 pb-2 mb-4 section-title" style="border-color: #0747a1;">ACADEMIC & EXTRACURRICULAR ACHIEVEMENTS</h2>
-                <div class="card">
-                    <ul class="list-disc list-inside space-y-2">
-                        <li><strong>Gate Qualified 2024 & 2025</strong></li>
-                        <li>Ranked among the <strong>top 20%</strong> of participants in <strong>LeetCode</strong> contests with the highest <strong>rating (1619)</strong>.</li>
-                        <li><strong>Research paper</strong> titled <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4487016" target="_blank" class="link-style">Wireless indoor localization using ML techniques</a> was published on <strong>SSRN</strong> in <strong>2024</strong>.</li>
-                        <li>Completed <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Lyft/xSw9echtixLAoPdsH_Lyft_ruYtn6Jtm9KKinMya_1699610545648_completion_certificate.pdf" target="_blank" class="link-style"><strong>Lyft Back-End Engineering Job Simulation</strong></a> (December 2023)</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Education Section -->
-            <section>
-                <h2 class="text-2xl font-bold text-slate-800 pb-2 mb-4 section-title" style="border-color: #0747a1;">EDUCATION</h2>
-                <div class="space-y-6">
-                    <div class="card">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <h3 class="font-bold text-lg text-blue-700">Malviya National Institute Of Technology</h3>
-                            <p class="text-sm text-slate-500 font-medium">July 2025 - Present</p>
-                        </div>
-                        <p class="italic text-slate-600">M.Tech in Embedded System</p>
-                        <p class="text-sm text-slate-500">Jaipur, India</p>
-                    </div>
-                    <div class="card">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <h3 class="font-bold text-lg text-blue-700">Lovely Professional University</h3>
-                            <p class="text-sm text-slate-500 font-medium">Sep 2020 - July 2024</p>
-                        </div>
-                        <p class="italic text-slate-600">B.Tech in Computer Science</p>
-                        <p class="text-sm text-slate-500">Phagwara, India</p>
-                    </div>
-                </div>
-            </section>
-        </main>
+  <!-- Header -->
+  <header>
+    <p class="tagline">ML Engineer · Web Developer · M.Tech @ MNIT Jaipur</p>
+    <h1 class="name"><span>Atul</span> Kumar</h1>
+    <div class="contacts">
+      <a href="tel:+918579025763" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.45 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.49 5.49l.97-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+        +91 8579025763
+      </a>
+      <a href="mailto:atulsams245@gmail.com" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        atulsams245@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/atulkumar8" target="_blank" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        atulkumar8
+      </a>
+      <a href="https://github.com/Atul245" target="_blank" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        Atul245
+      </a>
+      <span class="contact-pill" style="pointer-events:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lucknow, India
+      </span>
     </div>
+  </header>
+
+  <!-- Education -->
+  <section class="reveal">
+    <div class="section-label"><span>Education</span></div>
+    <div class="card">
+      <div class="edu-row">
+        <div>
+          <div class="edu-name">Malviya National Institute of Technology</div>
+          <div class="edu-deg">M.Tech — Embedded Systems</div>
+          <div class="edu-loc">Jaipur, India</div>
+        </div>
+        <div style="text-align:right">
+          <div class="edu-gpa">8.56 / 10</div>
+          <div class="card-date" style="margin-top:4px">2025 – Present</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="edu-row">
+        <div>
+          <div class="edu-name">Lovely Professional University</div>
+          <div class="edu-deg">B.Tech — Computer Science</div>
+          <div class="edu-loc">Phagwara, India</div>
+        </div>
+        <div style="text-align:right">
+          <div class="edu-gpa">7.92 / 10</div>
+          <div class="card-date" style="margin-top:4px">2020 – 2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="reveal">
+    <div class="section-label"><span>Technical Skills</span></div>
+    <div class="card">
+      <div class="skills-grid">
+        <div class="skill-block">
+          <h3>Languages</h3>
+          <div class="skill-tags">
+            <span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Libraries &amp; Frameworks</h3>
+          <div class="skill-tags">
+            <span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">OpenCV</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">React</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Tools</h3>
+          <div class="skill-tags">
+            <span class="tag">SQL</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Concepts</h3>
+          <div class="skill-tags">
+            <span class="tag">ML / DL</span><span class="tag">Computer Vision</span><span class="tag">NLP</span><span class="tag">CNN</span><span class="tag">Transfer Learning</span><span class="tag">OOP</span><span class="tag">DSA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="reveal">
+    <div class="section-label"><span>Experience</span></div>
+    <div class="card">
+      <div class="card-header">
+        <a class="card-title" href="https://github.com/Atul245" target="_blank">Sketchy Life — Artist Portfolio Website</a>
+        <span class="card-date">Freelance</span>
+      </div>
+      <div class="card-sub">Freelance Web Developer · Client: Ritu Bansal (Sketch Artist) · React, Vite, Tailwind CSS, Framer Motion</div>
+      <ul class="bullets">
+        <li>Crafted a sketchbook-inspired portfolio with a <strong>2D Polaroid gallery</strong>, hover effects, and custom cursor using React, Vite, and Framer Motion.</li>
+        <li>Integrated a live <strong>commission status indicator</strong> and optimised asset bundling via Vite for fast load times with zero heavy 3D dependencies.</li>
+        <li>Added <strong>artwork protection</strong> against right-click saving and screenshot shortcuts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="reveal">
+    <div class="section-label"><span>Projects</span></div>
+
+    <div class="card">
+      <div class="card-header">
+        <a class="card-title" href="https://github.com/Atul245" target="_blank">UAVDT Drone Object Detection System ↗</a>
+        <span class="card-date">April 2026</span>
+      </div>
+      <div class="card-sub">Faster R-CNN · ResNet50 · FPN · FastAPI · Transfer Learning · Python</div>
+      <ul class="bullets">
+        <li>Built an aerial vehicle detection pipeline using <strong>Faster R-CNN (ResNet50 + FPN)</strong> trained on the UAVDT dataset to identify cars, buses, and trucks.</li>
+        <li>Engineered a <strong>FastAPI backend</strong> supporting real-time image/video inference with frame-wise processing across 300+ frames/video.</li>
+        <li>Delivered an interactive <strong>analytics dashboard</strong> with bounding-box overlays and downloadable annotated outputs.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <a class="card-title" href="https://github.com/Atul245/Wireless_Indoor_Localization" target="_blank">Wireless Indoor Localization ↗</a>
+        <span class="card-date">March 2024</span>
+      </div>
+      <div class="card-sub">ML · GridSearchCV · Python · Scikit-learn</div>
+      <ul class="bullets">
+        <li>Predicted indoor user positions using <strong>WiFi signal strengths</strong>, bypassing GPS limitations.</li>
+        <li>Benchmarked <strong>5 ML classifiers</strong> on the UCI dataset (2000 samples, 7 features, 4 room classes).</li>
+        <li>Achieved <strong>98.3% accuracy</strong> with Random Forest (depth=12, n=200), outperforming KNN, SVM, DT, and Gradient Boosting.</li>
+        <li><strong>Research paper</strong> published on <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4487016" target="_blank">Elsevier / SSRN (2024)</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <a class="card-title" href="https://github.com/Atul245/Movie-recommender-system" target="_blank">IMDb-like Movie Recommendation Platform ↗</a>
+        <span class="card-date">Jan 2024</span>
+      </div>
+      <div class="card-sub">NLP · Python · Streamlit · Cosine Similarity</div>
+      <ul class="bullets">
+        <li>Built a content-based recommendation engine using <strong>TF-IDF vectorisation and cosine similarity</strong> on the TMDB 5000 dataset (4800+ movies).</li>
+        <li>Deployed an interactive <strong>Streamlit web app</strong> with movie ratings, genres, cast details, and personalised suggestions.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <a class="card-title" href="https://github.com/Atul245/Age-and-Gender-Prediction" target="_blank">Age and Gender Prediction ↗</a>
+        <span class="card-date">Nov 2022</span>
+      </div>
+      <div class="card-sub">Python · Deep Learning · VGG16 · CNN</div>
+      <ul class="bullets">
+        <li>Trained <strong>VGG16 CNN</strong> on the UTK Face dataset — achieved <strong>93% accuracy</strong> in gender classification.</li>
+        <li>Reached <strong>72.93% validation accuracy</strong> for age prediction by optimising model parameters.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="reveal">
+    <div class="section-label"><span>Achievements</span></div>
+    <div class="card">
+      <ul class="list-flat">
+        <li><strong>GATE Qualified 2025</strong></li>
+        <li>Ranked in <strong>top 20%</strong> on LeetCode with a peak contest rating of <strong>1619</strong>.</li>
+        <li>Research paper <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4487016" target="_blank">Wireless Indoor Localization using ML Techniques</a> published on <strong>Elsevier (2024)</strong>.</li>
+        <li>Completed <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Lyft/xSw9echtixLAoPdsH_Lyft_ruYtn6Jtm9KKinMya_1699610545648_completion_certificate.pdf" target="_blank">Lyft Back-End Engineering Job Simulation</a> (Dec 2023).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Extracurricular -->
+  <section class="reveal">
+    <div class="section-label"><span>Extracurricular</span></div>
+    <div class="card">
+      <ul class="list-flat">
+        <li><strong>Coordinator</strong>, Tobacco Monitoring Group, MNIT Jaipur — spearheading awareness &amp; compliance initiatives.</li>
+        <li><strong>Coordinator</strong>, Coding Blocks Club, LPU — organised coding sessions, workshops, and peer-learning activities.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="reveal">
+    <div class="section-label"><span>Certifications</span></div>
+    <div class="card">
+      <ul class="list-flat">
+        <li><a href="https://coursera.org/verify/specialization/69UEAEDJ2WR4" target="_blank">Natural Language Processing Specialization</a> — DeepLearning.AI &amp; Coursera</li>
+        <li><a href="https://www.coursera.org/account/accomplishments/certificate/6Z4UNZWNKEVG" target="_blank">Supervised Machine Learning: Regression and Classification</a> — DeepLearning.AI, Stanford &amp; Coursera</li>
+        <li><a href="https://coursera.org/verify/9JW5SQGJHT7Z" target="_blank">Algorithmic Toolbox</a> — UC San Diego &amp; Coursera</li>
+        <li><a href="https://www.hackerrank.com/certificates/3b7d9ce58dd5" target="_blank">Problem Solving (Basic) Certificate</a> — HackerRank</li>
+        <li><a href="https://www.coursera.org/account/accomplishments/certificate/6BML5TRBXTMJ" target="_blank">Getting Started with Git and GitHub</a> — Coursera</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>atul kumar · atulsams245@gmail.com · updated 2025</p>
+  </footer>
+
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
-
-
-
